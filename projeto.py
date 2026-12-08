@@ -587,6 +587,29 @@ def main() -> None:
     st.markdown(f'<div class="faixa-estacao">{ESTACAO}</div>', unsafe_allow_html=True)
     st.title("Monitoramento do nível do rio")
 
+    # nível oficial agora (ana ao vivo), comparado ao último dado do painel
+    from ana_ao_vivo import ultima_leitura
+
+    @st.cache_data(ttl=900, show_spinner="Consultando a ANA...")
+    def ana_agora():
+        return ultima_leitura()
+
+    agora = ana_agora()
+    a1, a2, a3 = st.columns(3)
+    if agora is None:
+        a1.metric("Nível oficial agora (ANA)", "sem resposta")
+        st.caption("A ANA não respondeu. Nova tentativa em 15 minutos.")
+    else:
+        hora_manaus = agora["data_hora"] - pd.Timedelta(hours=1)
+        a1.metric(f"Nível oficial agora (ANA, {hora_manaus:%d/%m %H:%M})", metros(agora["nivel_cm"]))
+        ultimo_painel = df["nivel_cm"].iloc[-1]
+        a2.metric(f"Último dado do painel ({fim_dados:%d/%m %H:%M})", metros(ultimo_painel))
+        a3.metric("Diferença", metros(agora["nivel_cm"] - ultimo_painel, sinal=True),
+                  delta_color="off")
+        st.caption(f"Leitura de telemetria da estação {ESTACAO}, sem consistência oficial. "
+                   f"Atraso de {agora['atraso_min']} min; {agora['leituras_24h']} leituras nas "
+                   "últimas 24 h. Horário de Manaus. Atualiza a cada 15 minutos.")
+
     # período escolhido
     trimestre = next((t for t, nome in TRIMESTRES.items() if nome == escolha), None)
     if trimestre is not None and trimestre not in resumo.index:
