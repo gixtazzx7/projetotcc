@@ -1,7 +1,25 @@
 [theme]
 base = "light"
-primaryColor = "#2E7D32"            # verde-floresta (sliders, botões, foco)
-backgroundColor = "#F3F7EC"         # fundo claro esverdeado
-secondaryBackgroundColor = "#DDEBD0" # verde-musgo claro
-textColor = "#1B3A1F"               # verde bem escuro
-font = "sans serif"
+primaryColor = "#1E6B4F"              # verde-floresta (sliders, foco, seleção)
+backgroundColor = "#F4F6F3"           # fundo neutro levemente esverdeado
+secondaryBackgroundColor = "#EAF0EB"  # campos e superfícies secundárias
+textColor = "#14231D"                 # quase preto esverdeado (água do rio negro)
+font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap, sans-serif"
+headingFont = "'Plus Jakarta Sans':https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&display=swap, sans-serif"
+baseRadius = "0.75rem"
+buttonRadius = "0.625rem"
+borderColor = "#DFE6E0"
+dataframeBorderColor = "#E6ECE7"
+dataframeHeaderBackgroundColor = "#F3F6F3"
+dataframeHeaderTextColor = "#4E5F57"
+showWidgetBorder = true
+greenColor = "#1E6B4F"
+blueColor = "#2A7F9E"
+orangeColor = "#D9622B"
+
+[theme.sidebar]
+backgroundColor = "#0E241D"
+secondaryBackgroundColor = "#183A2F"
+textColor = "#DCE8E1"
+primaryColor = "#7FD1AE"
+borderColor = "#24483B"

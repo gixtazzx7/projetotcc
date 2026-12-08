@@ -11,30 +11,40 @@ from plotly.offline import get_plotlyjs_version
 MARGEM_TOPO, MARGEM_BAIXO = 10, 45
 
 HTML = """
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet">
 <style>
-  body {{ margin: 0; font-family: "Source Sans Pro", sans-serif; background: {fundo}; }}
-  .titulo {{ color: {cor}; font-weight: 700; font-size: 16px; padding: 6px 4px 2px 4px; }}
+  body {{ margin: 0; font-family: Inter, -apple-system, "Segoe UI", Roboto, sans-serif;
+          background: {fundo}; }}
+  .titulo {{ color: {cor}; font-weight: 600; font-size: 15px; letter-spacing: -.01em;
+             padding: 16px 18px 4px 18px; }}
   .linha {{ display: flex; }}
   #eixo {{ flex: 0 0 60px; }}
   #rolo {{ flex: 1; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }}
   #rolo::-webkit-scrollbar {{ display: none; }}
-  .barra {{ display: flex; height: 18px; margin-left: 60px; user-select: none;
-            touch-action: none; }}
-  #legenda {{ display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px;
-              padding: 8px 4px; font-size: 12px; color: {cor}; }}
-  .item {{ display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }}
-  .traco {{ display: inline-block; width: 22px; }}
+  .barra {{ display: flex; align-items: center; gap: 6px; height: 18px; margin: 0 18px 0 60px;
+            user-select: none; touch-action: none; }}
+  #legenda {{ display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px;
+              padding: 10px 12px 12px; font-size: 12px; color: #5E6E66; }}
+  .item {{ display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }}
+  .traco {{ display: inline-block; width: 20px; border-radius: 2px; }}
   .ponto {{ display: inline-block; width: 9px; height: 9px; border-radius: 50%; }}
-  .amostra {{ display: inline-block; width: 22px; height: 9px; }}
-  .seta {{ width: 18px; height: 18px; background: #D4D0C8; box-sizing: border-box;
-           border: 2px outset #FFFFFF; display: flex; align-items: center;
-           justify-content: center; cursor: pointer; }}
-  .seta:active {{ border-style: inset; }}
-  .seta svg {{ width: 8px; height: 8px; }}
-  #trilho {{ flex: 1; position: relative;
-             background: repeating-conic-gradient(#D4D0C8 0 25%, #FFFFFF 0 50%) 0 0 / 2px 2px; }}
-  #polegar {{ position: absolute; top: 0; height: 18px; background: #D4D0C8;
-              box-sizing: border-box; border: 2px outset #FFFFFF; cursor: grab; }}
+  .amostra {{ display: inline-block; width: 20px; height: 9px; border-radius: 3px; }}
+  .seta {{ width: 22px; height: 18px; border-radius: 6px; background: #F1F4F1;
+           border: 1px solid #E2E8E3; box-sizing: border-box; display: flex;
+           align-items: center; justify-content: center; cursor: pointer;
+           transition: background .15s, border-color .15s; }}
+  .seta:hover {{ background: #E6EFE9; border-color: #C9D6CD; }}
+  .seta:active {{ background: #DCE8E0; }}
+  .seta svg {{ width: 8px; height: 8px; fill: #4E5F57; }}
+  #trilho {{ flex: 1; position: relative; height: 8px; border-radius: 999px;
+             background: #EEF2EE; cursor: pointer; }}
+  #polegar {{ position: absolute; top: -1px; height: 10px; border-radius: 999px;
+              background: #9DB8AA; cursor: grab; transition: background .15s, height .15s, top .15s; }}
+  #polegar::before {{ content: ""; position: absolute; inset: -6px 0; }}
+  .barra:hover #polegar {{ background: #1E6B4F; }}
+  #polegar:active {{ cursor: grabbing; background: #173F31; height: 12px; top: -2px; }}
 </style>
 <div class="titulo">{titulo}</div>
 <div class="linha"><div id="eixo"></div><div id="rolo"><div id="grafico"></div></div></div>
@@ -136,7 +146,7 @@ def mostrar_rolavel(fig, ini: pd.Timestamp, fim: pd.Timestamp, dias_visiveis: in
 
     titulo = fig.layout.title.text or ""
     fundo = fig.layout.paper_bgcolor or "#FFFFFF"
-    cor = fig.layout.title.font.color or "#1B5E20"
+    cor = fig.layout.title.font.color or "#14231D"
     y0, y1 = faixa_y(fig)
     titulo_y = fig.layout.yaxis.title.text or ""
 
@@ -153,7 +163,7 @@ def mostrar_rolavel(fig, ini: pd.Timestamp, fim: pd.Timestamp, dias_visiveis: in
     eixo = go.Figure(layout=dict(
         height=altura, width=60, margin=dict(l=45, r=0, t=MARGEM_TOPO, b=MARGEM_BAIXO),
         paper_bgcolor=fundo, plot_bgcolor=fundo, separators=fig.layout.separators,
-        font=dict(color=cor, size=11), showlegend=False,
+        font=dict(color="#5E6E66", size=11, family=fig.layout.font.family), showlegend=False,
         xaxis=dict(visible=False, fixedrange=True),
         yaxis=dict(range=[y0, y1], fixedrange=True, automargin=False, showgrid=False,
                    zeroline=False, title=dict(text=titulo_y, standoff=4)),
@@ -186,4 +196,4 @@ def mostrar_rolavel(fig, ini: pd.Timestamp, fim: pd.Timestamp, dias_visiveis: in
         total_dias=(fim - ini).days,
         abrir_no_fim="true" if abrir_no_fim else "false",
     )
-    components.html(html, height=altura + 30 + 18 + 50)
+    components.html(html, height=altura + 30 + 18 + 50 + 16)
