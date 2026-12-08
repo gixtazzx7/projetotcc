@@ -15,6 +15,7 @@ ESTACAO = "ANA 14990000 - Rio Negro em Manaus"
 TRIMESTRES = {1: "1º trimestre (jan–mar)", 2: "2º trimestre (abr–jun)",
               3: "3º trimestre (jul–set)", 4: "4º trimestre (out–dez)"}
 PREVISAO = "Previsão (até 31/12)"
+TEMPO_REAL = "Tempo real (ANA)"
 ASSISTENTE = "pergunte sobre o nivel do rio"
 
 # registros do porto de manaus (só para comparação)
@@ -158,8 +159,7 @@ ICONE_TRI = icone("<circle cx='12' cy='12' r='9'/><path d='M12 3v9h9'/>")
 ICONE_PREV = icone("<path d='M3 17l6-6 4 4 8-8'/><path d='M15 7h6v6'/>")
 ICONE_CHAT = icone("<path d='M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.6A8.5 8.5 0 1 1 21 11.5z'/>")
 ICONE_VOLTAR = icone("<path d='M19 12H5M11 18l-6-6 6-6'/>")
-ICONE_ONDA = icone("<path d='M2 8c2.5-2 4.5-2 7 0s4.5 2 7 0 4.5-2 6 0'/>"
-                   "<path d='M2 15c2.5-2 4.5-2 7 0s4.5 2 7 0 4.5-2 6 0'/>")
+ICONE_AO_VIVO = icone("<path d='M3 12h4l3-8 4 16 3-8h4'/>")
 
 # css do tema
 CSS_AMAZONICO = f"""
@@ -386,8 +386,9 @@ CSS_AMAZONICO = f"""
     transition: background .2s;
 }}
 [data-testid="stSidebar"] [role="radiogroup"] > div:nth-child(1) {{ --icone: {ICONE_ANO}; }}
-[data-testid="stSidebar"] [role="radiogroup"] > div:nth-child(n+2) {{ --icone: {ICONE_TRI}; }}
-[data-testid="stSidebar"] [role="radiogroup"] > div:nth-child(6) {{ --icone: {ICONE_PREV}; }}
+[data-testid="stSidebar"] [role="radiogroup"] > div:nth-child(2) {{ --icone: {ICONE_AO_VIVO}; }}
+[data-testid="stSidebar"] [role="radiogroup"] > div:nth-child(n+3) {{ --icone: {ICONE_TRI}; }}
+[data-testid="stSidebar"] [role="radiogroup"] > div:nth-child(7) {{ --icone: {ICONE_PREV}; }}
 [data-testid="stSidebar"] [data-testid="stRadioOption"] p {{
     color: #C6D8CF !important; font-size: .88rem; font-weight: 500; white-space: nowrap;
 }}
@@ -433,6 +434,14 @@ body:has([data-testid="stChatInput"]) .st-key-botao_assistente button::before {{
     filter: brightness(1.04);
     box-shadow: 0 12px 26px -10px rgba(108, 195, 160, 1) !important;
 }}
+
+/* botão de atualizar da tela de tempo real */
+.st-key-atualizar_ana button {{
+    background: transparent !important; color: #DCE8E1 !important;
+    border: 1px solid #2C5446 !important; box-shadow: none !important;
+}}
+.st-key-atualizar_ana button p {{ color: #DCE8E1 !important; }}
+.st-key-atualizar_ana button:hover {{ background: rgba(255, 255, 255, .06) !important; border-color: #7FD1AE !important; }}
 
 /* ---------- animações ---------- */
 @keyframes surgir {{
@@ -544,7 +553,7 @@ def main() -> None:
         st.sidebar.image(recortar_logo(logo), width="stretch")
 
     st.sidebar.header("Período")
-    opcoes = ["Ano inteiro"] + list(TRIMESTRES.values()) + [PREVISAO]
+    opcoes = ["Ano inteiro", TEMPO_REAL] + list(TRIMESTRES.values()) + [PREVISAO]
     if "assistente_aberto" not in st.session_state:
         st.session_state.assistente_aberto = False
 
@@ -565,6 +574,10 @@ def main() -> None:
         mostrar_assistente()
         return
     caixa.button(ASSISTENTE, key="botao_assistente", on_click=abrir_assistente, width="stretch")
+    if escolha == TEMPO_REAL:
+        from ana_ao_vivo import mostrar_tempo_real
+        mostrar_tempo_real()
+        return
     if escolha == PREVISAO:
         from projecao_nivel_rio import mostrar_previsao
         mostrar_previsao()
