@@ -392,23 +392,77 @@ def responder(pergunta: str, serie: pd.Series, proj: pd.Series, erro_cm: float,
     return texto + porto
 
 
-# caixa de pergunta em verde escuro
+# caixa de pergunta em verde escuro, exemplos em formato de etiqueta e conversa em cartões
 CSS_CAIXA_PERGUNTA = f"""
 <style>
+[data-testid="stBottom"] > div, [data-testid="stBottomBlockContainer"] {{ background: transparent; }}
+[data-testid="stChatInput"] {{
+    border-radius: 16px !important;
+    box-shadow: 0 14px 32px -14px rgba(9, 30, 23, .55), 0 2px 6px rgba(9, 30, 23, .12);
+}}
 [data-testid="stChatInput"], [data-testid="stChatInput"] > div {{
     background-color: {VERDE_FLORESTA} !important;
     border-color: {VERDE_FLORESTA} !important;
+    border-radius: 16px !important;
 }}
+[data-testid="stChatInput"]:focus-within {{ outline: 2px solid #8CC7A8; outline-offset: 2px; }}
 [data-testid="stChatInput"] textarea {{
     background-color: {VERDE_FLORESTA} !important;
     color: #FFFFFF !important;
     caret-color: #FFFFFF;
+    font-size: .95rem;
 }}
-[data-testid="stChatInput"] textarea::placeholder {{ color: #C8E6C9 !important; }}
-[data-testid="stChatInput"] button {{ background-color: {VERDE_FOLHA} !important; }}
-[data-testid="stChatInput"] button svg {{ fill: #FFFFFF; color: #FFFFFF; }}
+[data-testid="stChatInput"] textarea::placeholder {{ color: #A9CDB9 !important; }}
+[data-testid="stChatInput"] button {{
+    background-color: #7FD1AE !important; border-radius: 10px !important;
+    transition: transform .15s, filter .15s;
+}}
+[data-testid="stChatInput"] button:hover {{ transform: scale(1.06); filter: brightness(1.05); }}
+[data-testid="stChatInput"] button svg {{ fill: {VERDE_FLORESTA}; color: {VERDE_FLORESTA}; }}
+
+/* perguntas de exemplo */
+[class*="st-key-ex"] button {{
+    justify-content: flex-start !important;
+    text-align: left;
+    min-height: 2.9rem;
+    padding: .55rem 1rem !important;
+    border-radius: 999px !important;
+    color: {VERDE_FOLHA} !important;
+    background: #FFFFFF !important;
+    border: 1px solid #D5E3D9 !important;
+}}
+[class*="st-key-ex"] button p {{ font-size: .88rem; font-weight: 500; }}
+[class*="st-key-ex"] button:hover {{
+    background: #EEF7F1 !important; border-color: {VERDE_FOLHA} !important;
+}}
+
+/* mensagens da conversa */
+[data-testid="stChatMessage"] {{
+    padding: 1rem 1.15rem;
+    border-radius: 16px;
+    margin-bottom: .25rem;
+    animation: surgir .35s cubic-bezier(.2, .7, .2, 1) both;
+}}
+[data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]) {{
+    background: #E9F2EC;
+    border: 1px solid #D6E6DB;
+    width: 88% !important; margin-left: auto;
+}}
+[data-testid="stChatMessage"]:not(:has([data-testid="stChatMessageAvatarUser"])) {{
+    background: #FFFFFF;
+    border: 1px solid #E2E8E3;
+    box-shadow: 0 1px 2px rgba(16, 40, 30, .05);
+    width: 94% !important;
+}}
+[data-testid="stChatMessageAvatarUser"] {{
+    background: {VERDE_FOLHA} !important; color: #FFFFFF !important; border-radius: 10px;
+}}
+[data-testid="stChatMessage"] p {{ line-height: 1.65; color: #14231D; }}
 [data-testid="stChatMessageAvatarImage"] {{
     width: 3.2rem !important; height: 3.2rem !important; object-fit: contain;
+}}
+@media (max-width: 640px) {{
+    [data-testid="stChatMessage"] {{ width: 100% !important; }}
 }}
 </style>
 """

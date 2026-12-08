@@ -3,7 +3,7 @@
 import pandas as pd
 
 from projeto import (
-    URUCUM, VERDE_FLORESTA, VERDE_FOLHA,
+    BORDA, ESTILO_GRAFICO, GRADE, URUCUM, VERDE_FOLHA,
     carregar_leituras, detectar_suspeitas, metros, niveis_diarios, prever_nivel,
 )
 
@@ -44,8 +44,7 @@ def mostrar_previsao() -> None:
     layout = dict(
         xaxis_title="Data", yaxis_title="Nível (m)", separators=",.",
         legend=dict(orientation="h", y=-0.2), margin=dict(t=50, b=10),
-        plot_bgcolor="#FFFFFF", paper_bgcolor="#F3F7EC",
-        font=dict(color=VERDE_FLORESTA), title_font=dict(color=VERDE_FLORESTA),
+        **ESTILO_GRAFICO,
     )
 
     # gráfico só com a previsão de dezembro
@@ -54,12 +53,13 @@ def mostrar_previsao() -> None:
     fig = go.Figure()
     fig.add_trace(go.Scatter(x=dez.index, y=dez / 100, mode="lines+markers", name="Previsão",
                              line=dict(color=VERDE_FOLHA, width=2.5, dash="dash"),
-                             marker=dict(size=5)))
+                             marker=dict(size=6, color="#FFFFFF",
+                                         line=dict(color=VERDE_FOLHA, width=2))))
     if ini_dez <= dia <= FIM_PROJECAO:
-        fig.add_vline(x=dia, line=dict(color=URUCUM, width=1))
+        fig.add_vline(x=dia, line=dict(color=URUCUM, width=1.5, dash="dot"))
     fig.update_layout(title=f"Previsão para dezembro de {FIM_PROJECAO.year}", height=460, **layout)
-    fig.update_xaxes(gridcolor="#E3EED8", dtick="D2", tickformat="%d/%m")
-    fig.update_yaxes(gridcolor="#E3EED8")
+    fig.update_xaxes(gridcolor=GRADE, linecolor=BORDA, dtick="D2", tickformat="%d/%m")
+    fig.update_yaxes(gridcolor=GRADE, zeroline=False)
     from rolagem import mostrar_rolavel
     mostrar_rolavel(fig, ini_dez, FIM_PROJECAO + pd.Timedelta(days=1), 15, abrir_no_fim=False)
 
